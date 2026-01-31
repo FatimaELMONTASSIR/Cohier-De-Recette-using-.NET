@@ -1,0 +1,136 @@
+<Window x:Class="CahierDeRecettes.Views.RecipeDetailsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="clr-namespace:CahierDeRecettes.Converters"
+    Title="Détails de la Recette"
+    Height="700"
+    Width="800"
+    MinHeight="600"
+    MinWidth="700"
+    WindowStartupLocation="CenterScreen"
+    Background="{StaticResource BackgroundGradient}"
+    ResizeMode="CanResize">
+
+    <Window.Resources>
+        <!-- String to Visibility Converter for conditional display -->
+        <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+    </Window.Resources>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="Auto" />
+            <!-- Content -->
+            <RowDefinition Height="*" />
+            <!-- Close Button -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ============================================ -->
+        <!-- HEADER SECTION -->
+        <!-- ============================================ -->
+        <Border Grid.Row="0"
+            Background="{StaticResource PrimaryGradient}"
+            CornerRadius="12"
+            Padding="25,20"
+            Margin="0,0,0,25">
+            <Border.Effect>
+                <DropShadowEffect Color="#6366F1" BlurRadius="20" ShadowDepth="0" Opacity="0.4" />
+            </Border.Effect>
+            <StackPanel>
+                <TextBlock Text="{Binding Recipe.Title}"
+                    FontSize="28"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    Text="{Binding Recipe.CreatedAt, StringFormat='Créée le {0:dd/MM/yyyy à HH:mm}'}"
+                    FontSize="14"
+                    Foreground="#E0E7FF"
+                    Margin="0,8,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- ============================================ -->
+        <!-- CONTENT SECTION -->
+        <!-- ============================================ -->
+        <Border Grid.Row="1"
+            Background="White"
+            CornerRadius="12"
+            Padding="30"
+            Margin="0,0,0,20"
+            BorderThickness="1"
+            BorderBrush="{StaticResource BorderColor}">
+            <Border.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="15" ShadowDepth="3" Opacity="0.1" />
+            </Border.Effect>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- Ingredients Section -->
+                    <Border Background="#F0FDF4"
+                        BorderBrush="{StaticResource SuccessColor}"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        Padding="20"
+                        Margin="0,0,0,25">
+                        <StackPanel>
+                            <TextBlock Text="Ingrédients"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                Foreground="{StaticResource SuccessColor}"
+                                Margin="0,0,0,15" />
+                            <TextBlock Text="{Binding Recipe.Ingredients}"
+                                FontSize="15"
+                                TextWrapping="Wrap"
+                                LineHeight="24"
+                                Foreground="{StaticResource TextPrimaryColor}" />
+                        </StackPanel>
+                    </Border>
+
+
+                    <!-- Image Section (if available) -->
+                    <Border Background="#FEF3C7"
+                        BorderBrush="#F59E0B"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        Padding="20"
+                        Visibility="{Binding Recipe.ImagePath, Converter={StaticResource StringToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock Text=" Image"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                Foreground="#F59E0B"
+                                Margin="0,0,0,10" />
+                            <TextBlock Text="{Binding Recipe.ImagePath}"
+                                FontSize="14"
+                                TextWrapping="Wrap"
+                                Foreground="{StaticResource TextSecondaryColor}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- ============================================ -->
+        <!-- CLOSE BUTTON SECTION -->
+        <!-- ============================================ -->
+        <Border Grid.Row="2"
+            Background="White"
+            CornerRadius="12"
+            Padding="20"
+            BorderThickness="1"
+            BorderBrush="{StaticResource BorderColor}">
+            <Border.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="15" ShadowDepth="3" Opacity="0.1" />
+            </Border.Effect>
+
+            <Button Content="✅ Fermer"
+                Command="{Binding CloseCommand}"
+                Style="{StaticResource PrimaryButton}"
+                Padding="30,12"
+                FontSize="15"
+                HorizontalAlignment="Center" />
+        </Border>
+    </Grid>
+</Window>

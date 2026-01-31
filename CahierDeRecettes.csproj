@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Target .NET 6 for WPF application -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    
+    <!-- Enable WPF support -->
+    <UseWPF>true</UseWPF>
+    
+    <!-- CRITICAL: Enforce C# 7.3 syntax compatibility -->
+    <LangVersion>7.3</LangVersion>
+    
+    <!-- Enable nullable reference types is NOT compatible with C# 7.3, so we leave it disabled -->
+    <Nullable>disable</Nullable>
+    
+    <!-- Application metadata -->
+    <AssemblyName>CahierDeRecettes</AssemblyName>
+    <RootNamespace>CahierDeRecettes</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MySQL Data Provider - Only external dependency required -->
+    <!-- Version 8.0.33 is stable and well-tested with .NET 6 -->
+    <PackageReference Include="MySql.Data" Version="9.5.0" />
+  </ItemGroup>
+
+</Project>
